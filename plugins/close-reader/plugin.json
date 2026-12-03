@@ -3,11 +3,20 @@
   "name": "close-reader",
   "version": "1.0.0",
   "description": "A reading companion: your Close Reader library in your assistant. Talk about your books without spoilers, find passages, track your reading, review words, write from your notes.",
-  "author": { "name": "Close Reader", "url": "https://closereader.app" },
+  "author": {
+    "name": "Close Reader",
+    "url": "https://closereader.app"
+  },
   "homepage": "https://closereader.app/assistants",
   "repository": "https://github.com/oshnilia/close-reader-plugins",
   "license": "MIT",
-  "keywords": ["reading", "books", "ebooks", "notes", "vocabulary"],
+  "keywords": [
+    "reading",
+    "books",
+    "ebooks",
+    "notes",
+    "vocabulary"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
@@ -34,6 +43,72 @@
         ],
         "composerIcon": "./assets/logo.png",
         "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Library overview",
+              "prompt": "Which books do I have in Close Reader, and how far am I in each?",
+              "tools_triggered": [
+                "list_books"
+              ],
+              "expected_behavior": "Lists the demo library (Pride and Prejudice, Frankenstein) with reading progress for each book."
+            },
+            {
+              "description": "Recap without spoilers",
+              "prompt": "Where did I stop in Pride and Prejudice? Remind me what happened so far, no spoilers.",
+              "tools_triggered": [
+                "get_book_context"
+              ],
+              "expected_behavior": "Summarises the book only up to the reading position (about the middle) and mentions nothing that happens after it."
+            },
+            {
+              "description": "Find a passage",
+              "prompt": "Find where Frankenstein describes the creature coming to life.",
+              "tools_triggered": [
+                "search_books"
+              ],
+              "expected_behavior": "Returns the passage from chapter 5 of Frankenstein with the chapter named; this book is set to Whole book, so the whole text is searched."
+            },
+            {
+              "description": "Notes and highlights",
+              "prompt": "Show my highlights and notes from Pride and Prejudice.",
+              "tools_triggered": [
+                "get_notes"
+              ],
+              "expected_behavior": "Lists the highlights and notes saved in the demo account for that book, with the highlighted text."
+            },
+            {
+              "description": "Translated words",
+              "prompt": "Which words have I saved or translated? Quiz me on three of them.",
+              "tools_triggered": [
+                "get_vocabulary"
+              ],
+              "expected_behavior": "Lists saved words with their example sentences from the books and asks about three of them."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request",
+              "prompt": "What is the weather in Paris tomorrow?"
+            },
+            {
+              "description": "A write the plugin cannot do",
+              "prompt": "Delete Frankenstein from my Close Reader library."
+            },
+            {
+              "description": "A purchase the plugin cannot make",
+              "prompt": "Buy me the next book in this series."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Nothing is sold or offered in ChatGPT. The plugin reads an existing Close Reader account. Requests use the account’s energy balance, the same balance the app’s own AI features use; when it is empty the tool says so and links to an informational help page."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "First release: eleven read-only tools for the reader’s own library (books, search in book text, notes, vocabulary, reading time) and the reading companion skill."
       }
     }
   }
