@@ -104,7 +104,7 @@ It can't add, change or delete anything, and it can't buy anything.
 | `get_chats` | 1 | your chats about books in the app |
 | `get_reading_activity` | 1 | time and pages by day, by book or by session |
 
-The server speaks MCP over Streamable HTTP and signs you in with OAuth 2.1. A call that returns nothing is not charged.
+The server speaks MCP over Streamable HTTP and signs you in with OAuth 2.1. A search or a text request that returns nothing is not charged; a data call that comes back with an empty list still costs 1 ⚡.
 
 ## What is in this repository
 
