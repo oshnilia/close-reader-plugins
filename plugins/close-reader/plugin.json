@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "close-reader",
+  "version": "1.0.0",
+  "description": "A reading companion: your Close Reader library in your assistant. Talk about your books without spoilers, find passages, track your reading, review words, write from your notes.",
+  "author": { "name": "Close Reader", "url": "https://closereader.app" },
+  "homepage": "https://closereader.app/assistants",
+  "repository": "https://github.com/oshnilia/close-reader-plugins",
+  "license": "MIT",
+  "keywords": ["reading", "books", "ebooks", "notes", "vocabulary"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Close Reader",
+        "shortDescription": "Talk about the books you read",
+        "longDescription": "Close Reader is an e-book reader for iPhone, iPad and Android. This plugin connects your Close Reader account, read-only, so you can talk about your books where you already work.\n\nIt can find a passage or a quote in your books, remind you what happened up to the place where you stopped, show how much you read and in which books, go over the words you translated, and help you write a post, a review or an essay from your own highlights and notes. It can look at what you finished and marked to help you choose the next book.\n\nIt follows your reading position: nothing past the place where you stopped in a book is returned, unless you set that book to “Whole book” in the app.\n\nIt can't add, change or delete anything in your library. Requires a Close Reader account; requests use the account's energy balance.",
+        "developerName": "Close Reader",
+        "category": "Productivity",
+        "capabilities": [
+          "Search your books",
+          "Read a book up to your place",
+          "Read your notes and highlights",
+          "Show reading time",
+          "Review translated words"
+        ],
+        "websiteURL": "https://closereader.app",
+        "supportURL": "https://closereader.app/contact",
+        "privacyPolicyURL": "https://closereader.app/privacy",
+        "termsOfServiceURL": "https://closereader.app/terms",
+        "defaultPrompt": [
+          "Where did I stop in my book? Remind me what happened, no spoilers.",
+          "How much did I read this week, and in which books?",
+          "Help me write a short post about the last book I finished, from my notes."
+        ],
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}

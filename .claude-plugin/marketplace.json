@@ -1,0 +1,12 @@
+{
+  "name": "close-reader",
+  "owner": { "name": "Close Reader", "url": "https://closereader.app" },
+  "description": "Close Reader for AI assistants: the reader's library over MCP and a reading companion skill.",
+  "plugins": [
+    {
+      "name": "close-reader",
+      "source": "./plugins/close-reader",
+      "description": "Your Close Reader library and a reading companion skill."
+    }
+  ]
+}

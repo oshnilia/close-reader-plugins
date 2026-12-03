@@ -1,0 +1,22 @@
+{
+  "name": "close-reader",
+  "displayName": "Close Reader",
+  "version": "1.0.0",
+  "description": "A reading companion: your Close Reader library in your assistant. Talk about your books without spoilers, find passages, track your reading, review words, write from your notes.",
+  "author": {
+    "name": "Close Reader",
+    "url": "https://closereader.app"
+  },
+  "license": "MIT",
+  "homepage": "https://closereader.app/assistants",
+  "repository": "https://github.com/oshnilia/close-reader-plugins",
+  "keywords": [
+    "reading",
+    "books",
+    "ebooks",
+    "notes",
+    "vocabulary",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://closereader.app/privacy"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "close-reader",
+  "interface": { "displayName": "Close Reader" },
+  "plugins": [
+    {
+      "name": "close-reader",
+      "source": { "source": "local", "path": "./plugins/close-reader" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

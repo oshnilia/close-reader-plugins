@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "close-reader": {
+      "type": "http",
+      "url": "https://closereader.app/mcp"
+    }
+  }
+}
