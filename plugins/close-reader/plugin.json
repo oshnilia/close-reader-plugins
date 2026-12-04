@@ -50,41 +50,31 @@
             {
               "description": "Library overview",
               "prompt": "Which books do I have in Close Reader, and how far am I in each?",
-              "tools_triggered": [
-                "list_books"
-              ],
+              "tools_triggered": "list_books",
               "expected_behavior": "Lists the demo library (Pride and Prejudice, Frankenstein) with reading progress for each book."
             },
             {
               "description": "Recap without spoilers",
               "prompt": "Where did I stop in Pride and Prejudice? Remind me what happened so far, no spoilers.",
-              "tools_triggered": [
-                "get_book_context"
-              ],
+              "tools_triggered": "get_book_context",
               "expected_behavior": "Summarises the book only up to the reading position (about the middle) and mentions nothing that happens after it."
             },
             {
               "description": "Find a passage",
               "prompt": "Find where Frankenstein describes the creature coming to life.",
-              "tools_triggered": [
-                "search_books"
-              ],
+              "tools_triggered": "search_books",
               "expected_behavior": "Returns the passage from chapter 5 of Frankenstein with the chapter named; this book is set to Whole book, so the whole text is searched."
             },
             {
               "description": "Notes and highlights",
               "prompt": "Show my highlights and notes from Pride and Prejudice.",
-              "tools_triggered": [
-                "get_notes"
-              ],
+              "tools_triggered": "get_notes",
               "expected_behavior": "Lists the highlights and notes saved in the demo account for that book, with the highlighted text."
             },
             {
               "description": "Translated words",
               "prompt": "Which words have I saved or translated? Quiz me on three of them.",
-              "tools_triggered": [
-                "get_vocabulary"
-              ],
+              "tools_triggered": "get_vocabulary",
               "expected_behavior": "Lists saved words with their example sentences from the books and asks about three of them."
             }
           ],
