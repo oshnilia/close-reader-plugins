@@ -40,8 +40,8 @@ Quote only text a tool returned, and give its place (chapter, paragraph numbers)
 
 Tools take a `book_id`. Never guess one.
 
-- "What am I reading?", "my book": `get_reading_overview` gives the books opened lately, with ids, progress and position.
-- A title or an author: `list_books` with `query`. `status` narrows it to `unread`, `reading` or `finished`.
+- "What am I reading?", "my book": `get_reading_overview` gives the books opened lately, with ids, progress and position. A file with no title of its own (often a PDF) comes under its file name, and a PDF without chapters gives its position as a page ("Page 16 of 301").
+- A title, an author or a file name: `list_books` with `query`. `status` narrows it to `unread`, `reading` or `finished`.
 
 Each book has a `text_status`. `ready`: its text can be searched and read. `indexing`: the text is being prepared, usually a few minutes after the first request; say so and offer to go on from notes and chapter summaries meanwhile. `none`: the app hasn't uploaded the text yet; the reader opens the book in the app while signed in. `failed`: say that the text of this book couldn't be prepared.
 
@@ -57,7 +57,7 @@ Discuss like a well-read friend, not like a study guide: ask what the user makes
 
 ### Find a passage or a quote
 
-`search_books` (all books, or `book_ids`). It returns the closest passages even when none is on the subject, and the search is charged all the same: read them, and if nothing fits, say that nothing was found instead of stretching a passage. Give the book, the chapter and the text. For more of the surrounding text use `read_book`. When several books match, say which book each passage is from.
+`search_books` (all books, or `book_ids`). It returns the closest passages even when none is on the subject, and the search is charged all the same. Each passage has `similarity`, its closeness in meaning to the query from 0 to 1 (none for a passage cut at the reading position): compare the passages by it, and treat one far below the best as a loose match. Read them, and if nothing fits, say that nothing was found instead of stretching a passage. Give the book, the chapter and the text. For more of the surrounding text use `read_book`. When several books match, say which book each passage is from.
 
 ### Keep track of reading
 
@@ -94,7 +94,7 @@ For school or university work, help the user build their own argument from their
 | `get_reading_overview` | 1 | recent books with position, reading time, latest notes and words |
 | `list_books` | 1 | the library: id, title, author, progress, `text_status` |
 | `get_book` | 1 | one book: details, position with its chapter, reading time, counts |
-| `search_books` | 3 | the passages that best match a query, marked `read` or `ahead` |
+| `search_books` | 3 | the passages that best match a query, with `similarity`, marked `read` or `ahead` |
 | `get_book_context` | 1 per 1 000 words | a digest of a book within a word budget |
 | `read_book` | 1 per 1 000 words | the text from a place, and where to continue |
 | `get_notes` | 1 | highlights, bookmarks, own notes, saved AI answers |
